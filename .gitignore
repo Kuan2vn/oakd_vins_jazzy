@@ -1,0 +1,12 @@
+build/
+install/
+log/
+*.log
+*.bag
+*.mcap
+.vscode/
+.idea/
+__pycache__/
+*.pyc
+*.swp
+output/

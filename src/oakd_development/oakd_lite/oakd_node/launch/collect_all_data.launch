@@ -1,0 +1,18 @@
+<launch>
+    <!-- Master Launch File for Data Collection -->
+
+    <!-- 1. OAK-D Driver & Semantic Node -->
+    <!-- We use the modified oakd_node which includes semantic inference -->
+    <include file="$(find oakd_node)/launch/oakd_node.launch"/>
+
+    <!-- 2. VINS-Fusion (Stereo Mode) -->
+    <!-- Config path from oakd_vins_fusion package -->
+    <arg name="vins_config" default="$(find oakd_vins_fusion)/config/stereo/oakd_lite_stereo.yaml" />
+    
+    <!-- Launch VINS Estimator -->
+    <node name="vins_estimator" pkg="vins" type="vins_node" args="$(arg vins_config)" output="screen" />
+
+    <!-- 3. Visualization (Optional) -->
+    <node name="rviz_collection" pkg="rviz" type="rviz" output="log" args="-d $(find oakd_vins_fusion)/rviz/stereo.rviz" />
+
+</launch>
